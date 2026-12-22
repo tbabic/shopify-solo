@@ -47,4 +47,17 @@ public class OverviewController {
 		String fileName = "overview-"+month+"-"+year+".csv";
 		return new OverviewResponse(fileName, base64Value);
 	}
+	
+	@RequestMapping(path = "/countries", method = RequestMethod.GET)
+	public OverviewResponse countries( @RequestParam("month") int month,  @RequestParam("year") int year) {
+		String csv;
+		if (month < 1 || month > 12) {
+			csv = monthlyOverviewService.createCountrySalesOverviewFile(year);
+		} else {
+			csv = monthlyOverviewService.createCountrySalesOverviewFile(month, year);
+		}
+		String base64Value = Base64.encodeBase64String(csv.getBytes());
+		String fileName = "overview-"+month+"-"+year+".csv";
+		return new OverviewResponse(fileName, base64Value);
+	}
 }
